@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2ft合同会社 | 特注家具・什器製作 / 空間設計・施工サポート</title>
+  <meta name="description" content="2ft合同会社（2ft LLC）は、特注家具・店舗什器の製作から空間設計・施工サポート、意匠図からの製作図起こし・お見積りまで一貫して対応いたします。">
+
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F6F3EB',      /* ベース背景：温かみのある生成り・クリーム */
+            surface: '#FFFFFF',    /* カード・表面：純白 */
+            mist: '#EBF1F4',       /* 交互セクション背景：淡い水色ティント */
+            mistDark: '#D2DFE5',   /* サブカラー：Soft Mist Blue */
+            navy: '#172336',       /* キーカラー：ディープネイビー */
+            navyDark: '#0F172A',   /* ホバー用ダークネイビー */
+            brass: '#C4922B',      /* アクセント：真鍮ブラスゴールド */
+            brassDark: '#A87B20',  /* ホバー用真鍮ゴールド */
+            ink: '#262A31',        /* 本文テキスト：チャコールインク */
+            muted: '#4B5563',      /* 補助テキスト：コントラスト比4.5:1以上 */
+            line: '#C9CFD8',       /* 枠線・区切り：明確な1pxボーダー */
+          },
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+            en: ['"Inter"', 'sans-serif'],
+          },
+          lineHeight: {
+            'body': '1.7',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* デジタル庁基準：本文16px・行間1.7を全体に適用 */
+    body {
+      font-size: 16px;
+      line-height: 1.7;
+      background-color: #F6F3EB;
+      color: #262A31;
+    }
+
+    /* 建築図面方眼グリッド背景（オプション4：絵なし・グリッドのみ） */
+    .blueprint-grid {
+      background-color: #F6F3EB;
+      background-image:
+        linear-gradient(to right, rgba(23, 35, 54, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 35, 54, 0.055) 1px, transparent 1px),
+        linear-gradient(to right, rgba(23, 35, 54, 0.11) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(23, 35, 54, 0.11) 1px, transparent 1px);
+      background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+    }
+
+    /* デジタル庁基準：高コントラストなフォーカス表示（真鍮ゴールド） */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid #C4922B;
+      outline-offset: 2px;
+    }
+
+    /* スクロールバーのトーン調整 */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6F3EB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 5px;
+      border: 2px solid #F6F3EB;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748B;
+    }
+  </style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-navy selection:text-white">
+
+  <!-- ==================== ヘッダー（固定ナビゲーション・影なし1px枠線） ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-cream/95 backdrop-blur-sm border-b border-line">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- 決定ロゴ：真鍮ブラス（上丸・数字の2）× ディープネイビー（下丸・2ft） -->
+      <a href="#top" class="inline-flex items-center gap-3 min-h-[44px] px-1 rounded" aria-label="2ft合同会社 トップページへ">
+        <svg class="w-11 h-11 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true">
+          <!-- 上側外側リング（真鍮ブラス） -->
+          <path d="M 14 48 A 36 36 0 0 1 86 48" stroke="#C4922B" stroke-width="7.5" stroke-linecap="butt"/>
+          <!-- 左側十字アクセント（f/tモチーフ：真鍮ブラス） -->
+          <line x1="3" y1="38" x2="22" y2="38" stroke="#C4922B" stroke-width="6.5" stroke-linecap="butt"/>
+          <line x1="11" y1="30" x2="11" y2="48" stroke="#C4922B" stroke-width="6.5" stroke-linecap="butt"/>
+          <!-- 下側外側リング（ディープネイビー） -->
+          <path d="M 86 52 A 36 36 0 0 1 14 52" stroke="#172336" stroke-width="7.5" stroke-linecap="butt"/>
+          <!-- 右側十字アクセント（f/tモチーフ：ディープネイビー） -->
+          <line x1="78" y1="62" x2="97" y2="62" stroke="#172336" stroke-width="6.5" stroke-linecap="butt"/>
+          <line x1="89" y1="52" x2="89" y2="70" stroke="#172336" stroke-width="6.5" stroke-linecap="butt"/>
+          <!-- 内側ソリッド円（ディープネイビー） -->
+          <circle cx="50" cy="50" r="27" fill="#172336"/>
+          <!-- 中央の太字「2」（真鍮ブラス） -->
+          <text x="50" y="65" text-anchor="middle" fill="#C4922B" font-family="Inter, sans-serif" font-weight="800" font-size="44">2</text>
+        </svg>
+        <div class="flex items-baseline gap-2.5">
+          <span class="font-en font-extrabold text-[28px] tracking-tight text-navy leading-none whitespace-nowrap">2ft</span>
+          <span class="hidden xl:inline-block font-en text-xs font-semibold tracking-[0.12em] text-muted uppercase border-l border-line pl-2.5 whitespace-nowrap">
+            2ft LLC | FURNITURE &amp; SPACE
+          </span>
+        </div>
+      </a>
+
+      <!-- PCナビゲーション（全リンク最小高さ44px・折り返し完全防止） -->
+      <nav class="hidden lg:flex items-center gap-2 xl:gap-4" aria-label="メインナビゲーション">
+        <a href="#services" class="inline-flex items-center min-h-[44px] px-3 text-sm font-semibold text-ink hover:text-navy underline-offset-4 hover:underline rounded whitespace-nowrap shrink-0">
+          事業内容
+        </a>
+        <a href="#capabilities" class="inline-flex items-center min-h-[44px] px-3 text-sm font-semibold text-ink hover:text-navy underline-offset-4 hover:underline rounded whitespace-nowrap shrink-0">
+          対応領域
+        </a>
+        <a href="#flow" class="inline-flex items-center min-h-[44px] px-3 text-sm font-semibold text-ink hover:text-navy underline-offset-4 hover:underline rounded whitespace-nowrap shrink-0">
+          ご依頼の流れ
+        </a>
+        <a href="#about" class="inline-flex items-center min-h-[44px] px-3 text-sm font-semibold text-ink hover:text-navy underline-offset-4 hover:underline rounded whitespace-nowrap shrink-0">
+          会社概要
+        </a>
+        <a href="#contact" class="inline-flex items-center justify-center min-h-[44px] px-5 ml-2 text-sm font-bold text-white bg-navy hover:bg-navyDark rounded border border-navy transition-colors whitespace-nowrap shrink-0">
+          お見積り・ご相談
+        </a>
+      </nav>
+
+      <!-- モバイル・タブレット用メニューボタン（lg未満で表示・44px×44px以上） -->
+      <div class="flex items-center gap-2 lg:hidden">
+        <a href="#contact" class="inline-flex items-center justify-center min-h-[44px] px-3.5 text-sm font-bold text-white bg-navy hover:bg-navyDark rounded whitespace-nowrap shrink-0">
+          お見積り
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-navy bg-surface border border-line rounded hover:bg-mist shrink-0">
+          <svg id="icon-menu" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- モバイル・タブレットドロワーメニュー（影なし・1px枠線区切り） -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface border-t border-b border-line px-4 py-4 space-y-2">
+      <a href="#services" class="mobile-nav-link flex items-center min-h-[44px] px-3 text-base font-semibold text-ink hover:bg-mist rounded border border-transparent hover:border-line">事業内容 / SERVICES</a>
+      <a href="#capabilities" class="mobile-nav-link flex items-center min-h-[44px] px-3 text-base font-semibold text-ink hover:bg-mist rounded border border-transparent hover:border-line">対応領域・得意分野 / CAPABILITIES</a>
+      <a href="#flow" class="mobile-nav-link flex items-center min-h-[44px] px-3 text-base font-semibold text-ink hover:bg-mist rounded border border-transparent hover:border-line">ご依頼の流れ / FLOW</a>
+      <a href="#about" class="mobile-nav-link flex items-center min-h-[44px] px-3 text-base font-semibold text-ink hover:bg-mist rounded border border-transparent hover:border-line">会社概要 / ABOUT US</a>
+      <div class="pt-2">
+        <a href="#contact" class="mobile-nav-link flex items-center justify-center min-h-[48px] w-full text-base font-bold text-white bg-navy hover:bg-navyDark rounded">
+          図面相談・お見積りを依頼する
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== ヒーローセクション（オプション4：絵なし・グリッドのみ） ==================== -->
+    <section id="top" class="relative pt-28 sm:pt-36 pb-16 sm:pb-24 border-b border-line blueprint-grid overflow-hidden">
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- 建築図面の四隅コーナーマーク（繊細なネイビー/真鍮ライン） -->
+        <div class="relative py-8 sm:py-12 px-4 sm:px-8">
+          <span class="hidden sm:block absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-brass" aria-hidden="true"></span>
+          <span class="hidden sm:block absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-navy/40" aria-hidden="true"></span>
+          <span class="hidden sm:block absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-navy/40" aria-hidden="true"></span>
+          <span class="hidden sm:block absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-brass" aria-hidden="true"></span>
+
+          <div class="max-w-3xl">
+            <!-- ラベルバッジ -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 mb-7 bg-surface border border-line rounded">
+              <span class="w-2.5 h-2.5 bg-brass rounded-full" aria-hidden="true"></span>
+              <span class="font-en text-xs sm:text-sm font-bold tracking-[0.12em] text-navy uppercase">
+                CUSTOM FURNITURE &amp; SPATIAL DESIGN
+              </span>
+            </div>
+            <!-- メインコピー（画面幅に応じて美しく改行・1文字落ち完全防止） -->
+            <h1 class="font-bold tracking-tight text-navy leading-[1.3] mb-6" style="font-size: clamp(2rem, 4.2vw, 3.35rem);">
+              <span class="inline-block">図面から、</span><br>
+              <span class="inline-block">空間のディテールまで</span><span class="inline-block">形にする。</span>
+            </h1>
+
+            <!-- サブコピー -->
+            <p class="text-base sm:text-lg font-bold text-navy border-l-4 border-brass pl-4 mb-5">
+              2ft合同会社 — 特注家具・什器製作 / 空間設計・施工サポート
+            </p>
+
+            <!-- リードコピー -->
+            <p class="text-base text-ink leading-body max-w-2xl mb-10">
+              意匠図やラフスケッチからの製作図起こし、店舗・オフィスの特注造作家具や什器の製作、現場での採寸・搬入取付施工まで一貫して対応いたします。設計事務所様・工務店様のパートナーとして、細部の納まりまで妥協なく仕上げます。
+            </p>
+
+            <!-- アクションボタン（最小高さ48px） -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <a href="#contact" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-7 py-3.5 text-base font-bold text-white bg-navy hover:bg-navyDark rounded border border-navy transition-colors">
+                <span>図面相談・お見積りを依頼する</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#capabilities" class="inline-flex items-center justify-center min-h-[48px] px-7 py-3.5 text-base font-bold text-navy bg-surface hover:bg-mist border border-navy rounded transition-colors">
+                対応領域・技術を見る
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 下部スペックバー（明確な1px枠線区切り・余白と収まりを最適化） -->
+        <div class="mt-8 sm:mt-12 bg-surface border border-line rounded p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6 lg:gap-x-8 text-sm sm:text-base">
+          <div class="border-l-2 border-brass pl-4">
+            <span class="block font-en text-xs font-bold tracking-[0.12em] text-muted uppercase mb-1.5 whitespace-nowrap">DRAWING</span>
+            <span class="block font-bold text-ink leading-snug">意匠図・ラフ案からの製作図作成</span>
+          </div>
+          <div class="border-l-2 border-brass pl-4">
+            <span class="block font-en text-xs font-bold tracking-[0.12em] text-muted uppercase mb-1.5 whitespace-nowrap">FABRICATION</span>
+            <span class="block font-bold text-ink leading-snug">木工・スチール複合の特注什器</span>
+          </div>
+          <div class="border-l-2 border-brass pl-4">
+            <span class="block font-en text-xs font-bold tracking-[0.12em] text-muted uppercase mb-1.5 whitespace-nowrap">INSTALLATION</span>
+            <span class="block font-bold text-ink leading-snug">現場採寸から納品・取付施工まで</span>
+          </div>
+          <div class="border-l-2 border-brass pl-4">
+            <span class="block font-en text-xs font-bold tracking-[0.12em] text-muted uppercase mb-1.5 whitespace-nowrap">AREA</span>
+            <span class="block font-bold text-ink leading-snug">埼玉県三芳町拠点 / 関東一円対応</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICES / 事業内容（Soft Mist Blue背景） ==================== -->
+    <section id="services" class="py-16 sm:py-24 bg-mist border-b border-line">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- セクション見出し -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 pb-6 border-b border-line gap-3">
+          <div>
+            <p class="font-en text-sm font-bold tracking-[0.14em] text-navy uppercase mb-2 flex items-center gap-2.5">
+              <span class="inline-block w-6 h-0.5 bg-brass" aria-hidden="true"></span>
+              SERVICES
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-navy">事業内容</h2>
+          </div>
+          <p class="text-base text-muted">
+            什器単体の製作から空間全体の施工サポートまで、案件規模に応じて柔軟に連携します。
+          </p>
+        </div>
+
+        <!-- 3カラムカード（純白・影なし・明確な1px枠線） -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Service 01 -->
+          <div class="bg-surface border border-line rounded p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6 pb-4 border-b border-line">
+                <span class="inline-flex items-center justify-center px-3 py-1 bg-navy text-white font-en text-xs font-bold tracking-widest rounded">01</span>
+                <svg class="w-7 h-7 text-navy" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M5 7v11a1 1 0 001 1h12a1 1 0 001-1V7M9 7v12M15 7v12"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-navy mb-1.5">特注家具・什器製作</h3>
+              <p class="font-en text-xs font-semibold tracking-wider text-muted mb-5">Bespoke Furniture &amp; Fixtures</p>
+              <p class="text-base text-ink leading-body">
+                店舗什器、受付カウンター、陳列棚、オフィス用特注デスク、壁面造作収納など、空間の寸法と用途に合わせたオーダーメイド家具を製作いたします。木工とスチール・金物を組み合わせた複合什器にも対応します。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-line flex flex-wrap gap-2">
+              <span class="text-xs font-semibold px-3 py-1 bg-cream border border-line rounded text-navy">店舗什器</span>
+              <span class="text-xs font-semibold px-3 py-1 bg-cream border border-line rounded text-navy">造作カウンター</span>
+              <span class="text-xs font-semibold px-3 py-1 bg-cream border border-line rounded text-navy">木工・金物製作</span>
+            </div>
+          </div>
+
+          <!-- Service 02 -->
+          <div class="bg-surface border border-line rounded p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6 pb-4 border-b border-line">
+                <span class="inline-flex items-center justify-center px-3 py-1 bg-navy text-white font-en text-xs font-bold tracking-widest rounded">02</span>
+                <svg class="w-7 h-7 text-navy" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-navy mb-1.5">空間設計・施工サポート</h3>
+              <p class="font-en text-xs font-semibold tracking-wider text-muted mb-5">Spatial Design &amp; On-site Support</p>
+              <p class="text-base text-ink leading-body">
+                内装設計のレイアウト検討補助から、現場での実測・建築側との取り合い確認、施工監理、什器の搬入・現場取付施工までを一貫サポート。現場のスケジュールと納まりを踏まえた実務対応を行います。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-line flex flex-wrap gap-2">
+              <span class="text-xs font-semibold px-3 py-1 bg-cream border border-line rounded text-navy">現場採寸・調査</span>
+              <span class="text-xs font-semibold px-3 py-1 bg-cream border border-line rounded text-navy">施工監理</span>
+              <span class="text-xs font-semibold px-3 py-1 bg-cream border border-line rounded text-navy">搬入・取付施工</span>
+            </div>
+          </div>
+
+          <!-- Service 03 -->
+          <div class="bg-surface border border-line rounded p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-6 pb-4 border-b border-line">
+                <span class="inline-flex items-center justify-center px-3 py-1 bg-navy text-white font-en text-xs font-bold tracking-widest rounded">03</span>
+                <svg class="w-7 h-7 text-navy" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16L4 4v16zm4-4h4"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-navy mb-1.5">図面支給からの製作・見積</h3>
+              <p class="font-en text-xs font-semibold tracking-wider text-muted mb-5">Fabrication from Client Drawings</p>
+              <p class="text-base text-ink leading-body">
+                設計事務所様・デザイン会社様からの意匠図やコンセプトスケッチをもとに、製作図（施工図）を作成。ご予算や納期に合わせた仕上げ材・金物の代替案をご提案し、迅速にお見積もりをご提示します。
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-line flex flex-wrap gap-2">
+              <span class="text-xs font-semibold px-3 py-1 bg-cream border border-line rounded text-navy">製作図面作成</span>
+              <span class="text-xs font-semibold px-3 py-1 bg-cream border border-line rounded text-navy">仕様・VE提案</span>
+              <span class="text-xs font-semibold px-3 py-1 bg-cream border border-line rounded text-navy">迅速見積対応</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CAPABILITIES / 対応領域・強み（Warm Cream背景） ==================== -->
+    <section id="capabilities" class="py-16 sm:py-24 bg-cream border-b border-line">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- セクション見出し -->
+        <div class="mb-12 pb-6 border-b border-line">
+          <p class="font-en text-sm font-bold tracking-[0.14em] text-navy uppercase mb-2 flex items-center gap-2.5">
+            <span class="inline-block w-6 h-0.5 bg-brass" aria-hidden="true"></span>
+            CAPABILITIES
+          </p>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-navy">対応領域・2ftの強み</h2>
+            <p class="text-base text-muted max-w-xl">
+              「図面はあるが製作先を探している」「現場納まりを含めて相談したい」といった実務ニーズに的確にお応えします。
+            </p>
+          </div>
+        </div>
+
+        <!-- 2x2 グリッド -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 強み 1 -->
+          <div class="bg-surface border border-line rounded p-6 sm:p-8">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span class="px-2.5 py-1 font-en text-xs font-bold bg-brass/15 text-navy border border-brass/50 rounded">POINT 01</span>
+              <h3 class="text-lg font-bold text-navy">多様な仕上げ・異素材を組み合わせた製作</h3>
+            </div>
+            <p class="text-base text-ink leading-body">
+              メラミン化粧板、天然木突板、無垢材、塗装仕上げに加え、スチール焼付塗装、ステンレス、真鍮、人工大理石、ガラス・アクリルなどを組み合わせた複合什器に対応。質感と耐久性のバランスを考慮した素材選定を行います。
+            </p>
+          </div>
+
+          <!-- 強み 2 -->
+          <div class="bg-surface border border-line rounded p-6 sm:p-8">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span class="px-2.5 py-1 font-en text-xs font-bold bg-brass/15 text-navy border border-brass/50 rounded">POINT 02</span>
+              <h3 class="text-lg font-bold text-navy">意匠図・ラフスケッチからの製作図起こし</h3>
+            </div>
+            <p class="text-base text-ink leading-body">
+              「基本図面やパースはあるが、細かいディテール図までは描けていない」という段階でもご相談可能です。建築側の壁・床との取り合いや搬入経路（エレベーター・開口寸法）まで逆算した製作図面を作成します。
+            </p>
+          </div>
+
+          <!-- 強み 3 -->
+          <div class="bg-surface border border-line rounded p-6 sm:p-8">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span class="px-2.5 py-1 font-en text-xs font-bold bg-brass/15 text-navy border border-brass/50 rounded">POINT 03</span>
+              <h3 class="text-lg font-bold text-navy">什器1台のスポット製作から店舗・オフィス一式まで</h3>
+            </div>
+            <p class="text-base text-ink leading-body">
+              受付カウンターやディスプレイ台1点のみのスポットご依頼から、カフェ・物販店・サロン・オフィスの造作家具一式まで柔軟に対応いたします。小ロットや短納期案件についてもまずはお気軽にご相談ください。
+            </p>
+          </div>
+
+          <!-- 強み 4 -->
+          <div class="bg-surface border border-line rounded p-6 sm:p-8">
+            <div class="flex flex-wrap items-center gap-3 mb-4">
+              <span class="px-2.5 py-1 font-en text-xs font-bold bg-brass/15 text-navy border border-brass/50 rounded">POINT 04</span>
+              <h3 class="text-lg font-bold text-navy">関東圏を中心とした迅速な現場調査・取付施工</h3>
+            </div>
+            <p class="text-base text-ink leading-body">
+              埼玉県入間郡三芳町（関越道・所沢IC近郊）を拠点とし、東京都・埼玉県・神奈川県・千葉県を中心とした関東一円の現場へフットワーク軽く伺います。現場での墨出し確認から搬入・取付・調整まで責任を持って対応します。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FLOW / ご依頼・お見積りの流れ（純白背景） ==================== -->
+    <section id="flow" class="py-16 sm:py-24 bg-surface border-b border-line">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 pb-6 border-b border-line">
+          <p class="font-en text-sm font-bold tracking-[0.14em] text-navy uppercase mb-2 flex items-center gap-2.5">
+            <span class="inline-block w-6 h-0.5 bg-brass" aria-hidden="true"></span>
+            WORKFLOW
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-navy">ご依頼・お見積りの流れ</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Step 1 -->
+          <div class="bg-mist border border-line rounded p-6 border-t-4 border-t-navy">
+            <span class="font-en text-xs font-bold tracking-widest text-navy block mb-2">STEP 01</span>
+            <h3 class="text-lg font-bold text-navy mb-3">お問い合わせ・図面共有</h3>
+            <p class="text-base text-ink leading-body">
+              フォームまたはメールにて、意匠図・平面図・ラフスケッチ、ご希望の納期やご予算感をお送りください。
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-mist border border-line rounded p-6 border-t-4 border-t-navy">
+            <span class="font-en text-xs font-bold tracking-widest text-navy block mb-2">STEP 02</span>
+            <h3 class="text-lg font-bold text-navy mb-3">仕様確認・お見積り提示</h3>
+            <p class="text-base text-ink leading-body">
+              仕上げ材や構造・納まりを確認し、必要に応じて代替仕様（VE案）も交えながらお見積書を提出いたします。
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-mist border border-line rounded p-6 border-t-4 border-t-navy">
+            <span class="font-en text-xs font-bold tracking-widest text-navy block mb-2">STEP 03</span>
+            <h3 class="text-lg font-bold text-navy mb-3">現場実測・製作図承認</h3>
+            <p class="text-base text-ink leading-body">
+              ご発注後、必要に応じて現場採寸を行い製作図を作成。図面をご承認いただいたうえで精密に製作を進めます。
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="bg-mist border border-line rounded p-6 border-t-4 border-t-brass">
+            <span class="font-en text-xs font-bold tracking-widest text-navy block mb-2">STEP 04</span>
+            <h3 class="text-lg font-bold text-navy mb-3">納品・現場取付施工</h3>
+            <p class="text-base text-ink leading-body">
+              工程表に合わせて養生・搬入を行い、現場での組立・レベル調整・建付け確認まで完了しお引き渡しいたします。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT US / 会社概要（Warm Cream背景） ==================== -->
+    <section id="about" class="py-16 sm:py-24 bg-cream border-b border-line">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <!-- 左カラム：見出し・ステートメント -->
+          <div class="lg:col-span-5">
+            <p class="font-en text-sm font-bold tracking-[0.14em] text-navy uppercase mb-2 flex items-center gap-2.5">
+              <span class="inline-block w-6 h-0.5 bg-brass" aria-hidden="true"></span>
+              ABOUT US
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-navy mb-5">会社概要</h2>
+            <p class="text-lg font-bold text-navy leading-relaxed mb-4">
+              図面支給からの相談・特注製作、迅速に対応いたします。
+            </p>
+            <p class="text-base text-ink leading-body">
+              2ft合同会社（2ft LLC）は、設計者の意図を正確に汲み取る「図面力」と、現場の納まりを美しく収める「施工・製作力」を掛け合わせた特注家具・空間サポートスタジオです。
+            </p>
+          </div>
+
+          <!-- 右カラム：会社仕様テーブル -->
+          <div class="lg:col-span-7 bg-surface border border-line rounded px-6 sm:px-8 py-2">
+            <dl class="divide-y divide-line text-base">
+              <div class="py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+                <dt class="font-bold text-navy">商号</dt>
+                <dd class="sm:col-span-2 font-medium text-ink">2ft合同会社（英語表記：2ft LLC）</dd>
+              </div>
+              <div class="py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+                <dt class="font-bold text-navy">代表社員</dt>
+                <dd class="sm:col-span-2 font-medium text-ink space-y-1">
+                  <div>古屋 晋 <span class="font-en text-sm text-muted ml-1">(Shin Furuya)</span></div>
+                  <div>友近 直人 <span class="font-en text-sm text-muted ml-1">(Naoto Tomochika)</span></div>
+                </dd>
+              </div>
+              <div class="py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+                <dt class="font-bold text-navy">所在地</dt>
+                <dd class="sm:col-span-2 font-medium text-ink">〒354-0041 埼玉県入間郡三芳町</dd>
+              </div>
+              <div class="py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+                <dt class="font-bold text-navy">事業内容</dt>
+                <dd class="sm:col-span-2 text-ink leading-body">
+                  ・特注家具、店舗什器の企画・設計・製作・施工<br>
+                  ・内装空間デザインおよび施工管理サポート<br>
+                  ・意匠図面からの製作図作成・積算見積業務
+                </dd>
+              </div>
+              <div class="py-4 sm:py-5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+                <dt class="font-bold text-navy">対応エリア</dt>
+                <dd class="sm:col-span-2 font-medium text-ink">東京都・埼玉県・神奈川県・千葉県 ほか関東一円</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT / お問い合わせ・図面相談（純白背景） ==================== -->
+    <section id="contact" class="py-16 sm:py-24 bg-surface">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <!-- 左側：連絡窓口案内 -->
+          <div class="lg:col-span-5 space-y-6">
+            <div>
+              <p class="font-en text-sm font-bold tracking-[0.14em] text-navy uppercase mb-2 flex items-center gap-2.5">
+                <span class="inline-block w-6 h-0.5 bg-brass" aria-hidden="true"></span>
+                CONTACT
+              </p>
+              <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-navy mb-4">図面相談・お見積り</h2>
+              <p class="text-base text-ink leading-body">
+                製作のお見積り依頼、図面の納まり相談、協力会社としての連携など、下記フォームまたはメールにてお気軽にお問い合わせください。通常1〜2営業日以内に担当者よりご返信いたします。
+              </p>
+            </div>
+
+            <!-- 直接メール送付ボックス -->
+            <div class="bg-mist border border-line rounded p-6 space-y-4">
+              <p class="font-en text-xs font-bold text-navy tracking-wider uppercase">DIRECT EMAIL</p>
+              <p class="font-en text-lg sm:text-xl font-bold text-navy select-all" id="company-email">contact@2ft-llc.jp</p>
+              <p class="text-sm text-muted leading-relaxed">
+                ※PDFやDXF/DWGなどの図面データを直接添付される場合は、下記ボタンからメールソフトを起動してお送りいただけます。
+              </p>
+              <div class="pt-1 flex flex-col sm:flex-row flex-wrap gap-3">
+                <a href="mailto:contact@2ft-llc.jp?subject=%E3%80%90%E3%81%8A%E8%A6%8B%E7%A9%8D%E3%82%8A%E3%83%BB%E5%9B%B3%E9%9D%A2%E7%9B%B8%E8%AB%87%E3%80%912ft%E5%90%88%E5%90%8C%E4%BC%9A%E7%A4%BE%E5%AE%9B" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 text-sm font-bold text-white bg-navy hover:bg-navyDark rounded border border-navy transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                  メーラーを起動する
+                </a>
+                <button type="button" id="copy-email-btn" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 text-sm font-bold text-navy bg-surface border border-navy hover:bg-cream rounded transition-colors">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                  </svg>
+                  <span id="copy-email-text">アドレスをコピー</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側：お問い合わせフォーム -->
+          <div class="lg:col-span-7 bg-cream border border-line rounded p-6 sm:p-8">
+            <form id="contact-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="company" class="block text-sm font-bold text-navy mb-2">貴社名・屋号 <span class="text-muted font-normal text-xs">（任意）</span></label>
+                  <input type="text" id="company" name="company" placeholder="例：株式会社〇〇設計事務所" class="w-full min-h-[44px] px-3.5 py-2.5 text-base bg-surface border border-line rounded">
+                </div>
+                <div>
+                  <label for="name" class="block text-sm font-bold text-navy mb-2">ご担当者名 <span class="inline-block ml-1 px-1.5 py-0.5 text-xs font-bold bg-navy text-white rounded">必須</span></label>
+                  <input type="text" id="name" name="name" required placeholder="例：山田 太郎" class="w-full min-h-[44px] px-3.5 py-2.5 text-base bg-surface border border-line rounded">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="email" class="block text-sm font-bold text-navy mb-2">メールアドレス <span class="inline-block ml-1 px-1.5 py-0.5 text-xs font-bold bg-navy text-white rounded">必須</span></label>
+                  <input type="email" id="email" name="email" required placeholder="info@example.com" class="w-full min-h-[44px] px-3.5 py-2.5 text-base bg-surface border border-line rounded">
+                </div>
+                <div>
+                  <label for="tel" class="block text-sm font-bold text-navy mb-2">お電話番号 <span class="text-muted font-normal text-xs">（任意）</span></label>
+                  <input type="tel" id="tel" name="tel" placeholder="例：090-0000-0000" class="w-full min-h-[44px] px-3.5 py-2.5 text-base bg-surface border border-line rounded">
+                </div>
+              </div>
+
+              <div>
+                <label for="category" class="block text-sm font-bold text-navy mb-2">ご相談内容の種別 <span class="inline-block ml-1 px-1.5 py-0.5 text-xs font-bold bg-navy text-white rounded">必須</span></label>
+                <select id="category" name="category" class="w-full min-h-[44px] px-3.5 py-2.5 text-base bg-surface border border-line rounded">
+                  <option value="図面支給からの製作・お見積り依頼">図面支給からの製作・お見積り依頼</option>
+                  <option value="特注家具・店舗什器の設計・製作相談">特注家具・店舗什器の設計・製作相談</option>
+                  <option value="現場採寸・搬入取付施工のサポート依頼">現場採寸・搬入取付施工のサポート依頼</option>
+                  <option value="その他のお問い合わせ">その他のお問い合わせ</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="drawing-url" class="block text-sm font-bold text-navy mb-2">図面・参考資料の共有URL <span class="text-muted font-normal text-xs">（Googleドライブ等 / 任意）</span></label>
+                <input type="url" id="drawing-url" name="drawing-url" placeholder="https://..." class="w-full min-h-[44px] px-3.5 py-2.5 text-base bg-surface border border-line rounded">
+              </div>
+
+              <div>
+                <label for="message" class="block text-sm font-bold text-navy mb-2">ご相談内容・ご希望納期など <span class="inline-block ml-1 px-1.5 py-0.5 text-xs font-bold bg-navy text-white rounded">必須</span></label>
+                <textarea id="message" name="message" rows="4" required placeholder="什器のサイズ感、仕上げのご希望、現場の住所・希望納期などをご記入ください。" class="w-full min-h-[120px] px-3.5 py-2.5 text-base bg-surface border border-line rounded"></textarea>
+              </div>
+
+              <button type="submit" class="w-full min-h-[48px] py-3.5 px-6 text-base font-bold text-white bg-navy hover:bg-navyDark rounded border border-navy transition-colors">
+                この内容で問い合わせを作成する
+              </button>
+            </form>
+
+            <!-- 送信確認メッセージボックス（alert不使用） -->
+            <div id="form-feedback" class="hidden mt-6 p-5 bg-surface border-2 border-navy rounded space-y-4" role="status" aria-live="polite">
+              <div class="flex items-start gap-3">
+                <span class="w-6 h-6 mt-0.5 rounded-full bg-navy text-white flex items-center justify-center text-sm font-bold shrink-0" aria-hidden="true">✓</span>
+                <div>
+                  <p class="text-base font-bold text-navy">お問い合わせ内容を作成しました</p>
+                  <p class="text-sm text-muted mt-1 leading-relaxed">
+                    現在は静的サイト構成のため、下のボタンを押すと入力内容が自動入力された状態でメールソフトが開きます（フォーム受信サービスを接続すれば自動送信にも切り替え可能です）。
+                  </p>
+                </div>
+              </div>
+              <div>
+                <a id="mailto-generated-link" href="#" class="inline-flex items-center justify-center min-h-[44px] w-full sm:w-auto px-6 py-2.5 text-sm font-bold text-white bg-navy hover:bg-navyDark rounded border border-navy transition-colors">
+                  入力内容を引き継いでメールを送信する →
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== フッター（ディープネイビー背景・反転ロゴ） ==================== -->
+  <footer class="bg-navy text-white py-12 border-t-4 border-brass">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-white/20">
+        <div>
+          <!-- フッター用 反転決定ロゴ -->
+          <div class="flex items-center gap-3 mb-3">
+            <svg class="w-10 h-10 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision" aria-hidden="true">
+              <path d="M 14 48 A 36 36 0 0 1 86 48" stroke="#C4922B" stroke-width="7.5" stroke-linecap="butt"/>
+              <line x1="3" y1="38" x2="22" y2="38" stroke="#C4922B" stroke-width="6.5" stroke-linecap="butt"/>
+              <line x1="11" y1="30" x2="11" y2="48" stroke="#C4922B" stroke-width="6.5" stroke-linecap="butt"/>
+              <path d="M 86 52 A 36 36 0 0 1 14 52" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="butt"/>
+              <line x1="78" y1="62" x2="97" y2="62" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="butt"/>
+              <line x1="89" y1="52" x2="89" y2="70" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="butt"/>
+              <circle cx="50" cy="50" r="27" fill="#0F172A"/>
+              <text x="50" y="65" text-anchor="middle" fill="#C4922B" font-family="Inter, sans-serif" font-weight="800" font-size="44">2</text>
+            </svg>
+            <span class="font-en font-extrabold text-2xl text-white tracking-tight">2ft LLC / 2ft合同会社</span>
+          </div>
+          <p class="text-sm text-white/85">
+            〒354-0041 埼玉県入間郡三芳町 ｜ MAIL: contact@2ft-llc.jp
+          </p>
+        </div>
+
+        <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/90" aria-label="フッターナビゲーション">
+          <a href="#services" class="inline-flex items-center min-h-[44px] hover:underline underline-offset-4 rounded">事業内容</a>
+          <a href="#capabilities" class="inline-flex items-center min-h-[44px] hover:underline underline-offset-4 rounded">対応領域</a>
+          <a href="#flow" class="inline-flex items-center min-h-[44px] hover:underline underline-offset-4 rounded">ご依頼の流れ</a>
+          <a href="#about" class="inline-flex items-center min-h-[44px] hover:underline underline-offset-4 rounded">会社概要</a>
+          <a href="#contact" class="inline-flex items-center min-h-[44px] hover:underline underline-offset-4 rounded">お問い合わせ</a>
+        </nav>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/75 font-en">
+        <p>&copy; 2ft LLC. All Rights Reserved.</p>
+        <p>CUSTOM FURNITURE &amp; SPATIAL DESIGN</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== インタラクション制御スクリプト ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // モバイルメニューの開閉制御
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      const toggleMenu = () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        iconMenu.classList.toggle('hidden', isHidden);
+        iconClose.classList.toggle('hidden', !isHidden);
+        if (menuBtn) {
+          menuBtn.setAttribute('aria-expanded', String(isHidden));
+        }
+      };
+
+      if (menuBtn) {
+        menuBtn.addEventListener('click', toggleMenu);
+      }
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          iconMenu.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+          if (menuBtn) {
+            menuBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      // メールアドレスのワンクリックコピー（iFrame環境でも動作するexecCommand使用）
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyText = document.getElementById('copy-email-text');
+      const emailTarget = 'contact@2ft-llc.jp';
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = emailTarget;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            copyText.textContent = 'コピーしました！';
+            setTimeout(() => {
+              copyText.textContent = 'アドレスをコピー';
+            }, 2500);
+          } catch (err) {
+            copyText.textContent = emailTarget;
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      // お問い合わせフォームの入力内容からメール送信リンクを自動生成
+      const contactForm = document.getElementById('contact-form');
+      const formFeedback = document.getElementById('form-feedback');
+      const mailtoLink = document.getElementById('mailto-generated-link');
+
+      if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const company = document.getElementById('company').value.trim() || '（未記入）';
+          const name = document.getElementById('name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const tel = document.getElementById('tel').value.trim() || '（未記入）';
+          const category = document.getElementById('category').value;
+          const drawingUrl = document.getElementById('drawing-url').value.trim() || '（なし）';
+          const message = document.getElementById('message').value.trim();
+
+          const subject = encodeURIComponent(`【${category}】${company} ${name}様`);
+          const body = encodeURIComponent(
+            `2ft合同会社 御中\n\nWebサイトより以下の通りお問い合わせいたします。\n\n` +
+            `■ 貴社名・屋号：${company}\n` +
+            `■ ご担当者名：${name}\n` +
+            `■ メールアドレス：${email}\n` +
+            `■ お電話番号：${tel}\n` +
+            `■ ご相談種別：${category}\n` +
+            `■ 図面・資料URL：${drawingUrl}\n\n` +
+            `■ ご相談内容・ご希望納期など：\n${message}\n`
+          );
+
+          mailtoLink.href = `mailto:contact@2ft-llc.jp?subject=${subject}&body=${body}`;
+          formFeedback.classList.remove('hidden');
+          formFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
